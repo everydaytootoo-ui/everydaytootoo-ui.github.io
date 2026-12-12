@@ -683,12 +683,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button id="ticketModalClose" class="text-white/80 hover:text-white text-lg leading-none">✕</button>
     </div>
     <div class="p-5">
-      <p class="text-sm leading-relaxed text-gray-700 dark:text-gray-200 balance">
-        아래 배너가 <b>회피즐~을 무료로 운영</b>하는 데 큰 힘이 돼요 🙏 보고 계시는 동안 <b>30분 무제한 이용권</b>이 바로 적용돼서, 팝업 없이 1초 만에 다운로드·복사할 수 있어요!
-      </p>
-      <div id="ticketCoupangBanner" class="w-full min-h-[250px] flex items-center justify-center my-3"></div>
-      <p class="text-[10px] text-gray-400 -mt-1.5">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <p class="text-[11px] text-gray-400 mt-3">티켓은 이 브라우저에만 30분간 저장돼요. (프로토타입 데모입니다)</p>
+      <div id="ticketCoupangBanner" class="w-full min-h-[250px] flex items-center justify-center"></div>
+      <p class="text-xs font-bold text-gray-700 dark:text-gray-200 mt-3 flex items-center gap-1">이모지 만들기가 즐거웠다면 쇼핑도 해주세요🙏🩷</p>
+      <p class="text-[10px] text-gray-400 mt-2 leading-relaxed">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <button id="ticketDoneBtn" class="mt-4 w-full rounded-lg px-4 py-3 text-center font-brand text-base bg-gradient-to-br from-amber to-amber-deep text-white shadow-md hover:brightness-105 transition">
+        ⬇️ 다운로드 하러 가기
+      </button>
     </div>
   </div>
 </div>
@@ -1540,6 +1540,7 @@ function closeTicketModal() {
   document.getElementById('ticketModal').classList.remove('flex');
 }
 document.getElementById('ticketModalClose').addEventListener('click', closeTicketModal);
+document.getElementById('ticketDoneBtn').addEventListener('click', closeTicketModal);
 document.getElementById('ticketModal').addEventListener('click', e => { if (e.target.id === 'ticketModal') closeTicketModal(); });
 
 // 더 이상 "받기" 버튼이 없습니다 — 모달이 열려 배너가 보이는 순간 바로 발급됩니다.
