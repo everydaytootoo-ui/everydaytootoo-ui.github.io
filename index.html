@@ -683,7 +683,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button id="ticketModalClose" class="text-white/80 hover:text-white text-lg leading-none">✕</button>
     </div>
     <div class="p-5">
-      <div id="ticketCoupangBanner" class="w-full min-h-[250px] flex items-center justify-center"></div>
+      <div id="ticketCoupangBanner" class="w-full min-h-[250px] flex items-center justify-center">
+        <!-- 쿠팡 배너 코드 위치 -->
+        <script src="https://ads-partners.coupang.com/g.js"></script>
+        <script>
+          new PartnersCoupang.G({"id":1065709,"template":"carousel","trackingCode":"AF5822656","width":"300","height":"250","tsource":""});
+        </script>
+        <!-- 쿠팡 배너 코드 위치 -->
+      </div>
       <p class="text-xs font-bold text-gray-700 dark:text-gray-200 mt-3 flex items-center gap-1">이모지 만들기가 즐거웠다면 쇼핑도 해주세요🙏🩷</p>
       <p class="text-[10px] text-gray-400 mt-2 leading-relaxed">이 배너는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       <button id="ticketDoneBtn" class="mt-4 w-full rounded-lg px-4 py-3 text-center font-brand text-base bg-gradient-to-br from-amber to-amber-deep text-white shadow-md hover:brightness-105 transition">
@@ -1511,28 +1518,9 @@ function gatedAction(fn) {
   openTicketModal();
 }
 
-// 쿠팡 배너는 모달이 처음 열릴 때 한 번만 주입합니다 — 페이지 로드 시점(모달이
-// display:none인 상태)에 바로 심으면 쿠팡 스크립트가 숨겨진 컨테이너 크기를
-// 잘못 측정해 배너가 비어버릴 수 있어서, 실제로 보이는 순간에 로드합니다.
-let ticketCoupangBannerLoaded = false;
-function loadTicketCoupangBanner() {
-  if (ticketCoupangBannerLoaded) return;
-  ticketCoupangBannerLoaded = true;
-  const host = document.getElementById('ticketCoupangBanner');
-  const s1 = document.createElement('script');
-  s1.src = 'https://ads-partners.coupang.com/g.js';
-  host.appendChild(s1);
-  s1.onload = () => {
-    const s2 = document.createElement('script');
-    s2.textContent = `new PartnersCoupang.G({"id":1065709,"template":"carousel","trackingCode":"AF5822656","width":"300","height":"250","tsource":""});`;
-    host.appendChild(s2);
-  };
-}
-
 function openTicketModal() {
   document.getElementById('ticketModal').classList.remove('hidden');
   document.getElementById('ticketModal').classList.add('flex');
-  loadTicketCoupangBanner();
   grantTicket();
 }
 function closeTicketModal() {
